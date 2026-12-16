@@ -1,0 +1,24 @@
+﻿# Built zips: attached to GitHub Releases, never committed
+/Build/
+*.zip
+
+# Local working copies / originals kept outside version control
+/Base/
+/Source-*/
+
+# Site-specific tools: may contain access keys
+/Tools/
+
+# Runtime files of the module
+rdwhatsapppro/views/logs/*
+!rdwhatsapppro/views/logs/index.php
+*.log
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+config_*.xml

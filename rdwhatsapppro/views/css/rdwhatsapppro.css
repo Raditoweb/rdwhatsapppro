@@ -1,0 +1,307 @@
+/**
+ * Radi WhatsApp – front styles (RTL first). Position (bottom / side) comes from FrontHeader.tpl.
+ *
+ * @author    Raditoweb.com
+ * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License (AFL 3.0)
+ */
+.rdwp {
+    --rdwp-green: #25d366;
+    --rdwp-green-dark: #128c7e;
+    --rdwp-text: #1f2a37;
+    --rdwp-muted: #6b7280;
+    position: fixed;
+    z-index: 10000;
+    /* Rendered inside the theme footer (often a Bootstrap .row): undo column rules */
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    direction: rtl;
+}
+/* .rdwp is direction:rtl, so the cross axis starts on the right: flex-start = right edge.
+   Keeps the floating button (and the close icon it turns into) where it was. */
+.rdwp--right { align-items: flex-start; }
+.rdwp--left { align-items: flex-end; }
+.rdwp *, .rdwp *::before, .rdwp *::after { box-sizing: border-box; }
+.rdwp button { font: inherit; }
+
+/* Panel */
+.rdwp-panel {
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, .18);
+    overflow: hidden;
+    animation: rdwp-in .25s ease-out;
+}
+.rdwp-panel[hidden] { display: none; }
+@keyframes rdwp-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+.rdwp-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, var(--rdwp-green-dark), var(--rdwp-green));
+    color: #fff;
+}
+.rdwp-head-logo {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rdwp-head-text { flex: 1; min-width: 0; }
+.rdwp-title { font-weight: 700; font-size: 15px; }
+.rdwp-subtitle { font-size: 12px; opacity: .9; }
+.rdwp-close {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.rdwp-close:hover, .rdwp-close:focus-visible { background: rgba(255, 255, 255, .32); }
+
+/* Agents */
+.rdwp-agents {
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f6f7f9;
+}
+.rdwp-agent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--rdwp-text);
+    text-align: right;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+}
+.rdwp-agent:last-child { margin-bottom: 0; }
+.rdwp-agent:hover { border-color: #d1d5db; }
+.rdwp-agent.is-active {
+    border-color: var(--rdwp-green);
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, .15);
+}
+.rdwp-agent-avatar {
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+}
+.rdwp-agent-dot {
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--rdwp-green);
+}
+.rdwp-agent.is-offline .rdwp-agent-dot { background: #9ca3af; }
+.rdwp-agent.is-offline .rdwp-agent-img { filter: grayscale(1); opacity: .7; }
+.rdwp-agent.is-offline .rdwp-agent-name { color: var(--rdwp-muted); }
+.rdwp-agent-status { font-size: 11px; color: var(--rdwp-muted); }
+.rdwp-agent-status.is-online { color: var(--rdwp-green-dark); }
+.rdwp-agent-img {
+    display: block;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5e7eb;
+}
+.rdwp-agent-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rdwp-agent-name { font-weight: 600; }
+.rdwp-agent-role { font-size: 12px; color: var(--rdwp-muted); }
+.rdwp-agent-check {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+}
+.rdwp-agent.is-active .rdwp-agent-check {
+    border-color: var(--rdwp-green);
+    background: var(--rdwp-green) radial-gradient(circle, #fff 0 3px, transparent 4px);
+}
+
+/* Compose */
+.rdwp-compose {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #eef0f3;
+    margin: 0;
+}
+.rdwp-input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 21px;
+    background: #f9fafb;
+    color: var(--rdwp-text);
+    font: inherit;
+    outline: none;
+}
+.rdwp-input:focus { border-color: var(--rdwp-green); background: #fff; }
+.rdwp-send {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rdwp-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+/* The paper plane points left in RTL */
+.rdwp-send img { transform: scaleX(-1); }
+.rdwp-send:hover, .rdwp-send:focus-visible { background: var(--rdwp-green-dark); }
+
+/* Greeting bubble */
+.rdwp-greet {
+    position: relative;
+    max-width: 260px;
+    padding: 12px 34px 12px 14px;
+    background: #fff;
+    color: var(--rdwp-text);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, .18);
+    animation: rdwp-in .3s ease-out;
+}
+.rdwp-greet[hidden], .rdwp.is-open .rdwp-greet { display: none; }
+/* Tail towards the floating button */
+.rdwp-greet::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    transform: rotate(45deg);
+}
+.rdwp--right .rdwp-greet::after { right: 24px; }
+.rdwp--left .rdwp-greet::after { left: 24px; }
+.rdwp-greet-text {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: right;
+    line-height: 1.7;
+    cursor: pointer;
+}
+.rdwp-greet-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: var(--rdwp-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.rdwp-greet-close:hover { background: #e5e7eb; color: var(--rdwp-text); }
+
+/* Floating button */
+.rdwp-fab {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s;
+}
+.rdwp-fab:hover { transform: scale(1.06); }
+.rdwp-fab img { position: absolute; transition: opacity .2s, transform .2s; }
+.rdwp-fab-close { opacity: 0; transform: rotate(-90deg); }
+.rdwp.is-open .rdwp-fab-open { opacity: 0; transform: rotate(90deg); }
+.rdwp.is-open .rdwp-fab-close { opacity: 1; transform: none; }
+
+.rdwp button:focus-visible, .rdwp-product-btn:focus-visible {
+    outline: 3px solid rgba(37, 211, 102, .5);
+    outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+    .rdwp-panel { width: calc(100vw - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rdwp-panel, .rdwp-greet, .rdwp-fab, .rdwp-fab img { animation: none; transition: none; }
+}
+
+/* Chat buttons (product page, order pages) */
+.rdwp-product { margin: 12px 0; }
+.rdwp-product-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 8px;
+    padding-inline: 8px 16px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .15s;
+}
+.rdwp-product-btn:hover, .rdwp-product-btn:focus { background: #128c7e; color: #fff; text-decoration: none; }
+.rdwp-product-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
