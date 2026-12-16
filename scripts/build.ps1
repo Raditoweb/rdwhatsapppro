@@ -53,3 +53,9 @@ try {
 }
 Write-Host "Built $zipPath ($((Get-Item $zipPath).Length) bytes)"
 
+
+# Release check: no working notes in the zip
+$check = Join-Path (Split-Path $root -Parent) 'tools\check-zip.ps1'
+if (-not (Test-Path $check)) { Remove-Item $zipPath -Force; throw "Missing $check" }
+& $check -Zip $zipPath
+if ($LASTEXITCODE -ne 0) { Remove-Item $zipPath -Force; throw 'Zip check failed' }
